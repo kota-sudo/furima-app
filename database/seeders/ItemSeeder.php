@@ -11,6 +11,8 @@ use App\Models\Purchase;
 use App\Models\Favorite;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 
 class ItemSeeder extends Seeder
 {
@@ -169,6 +171,66 @@ class ItemSeeder extends Seeder
             ['name' => 'コールマン インフィニティチェア アウトドア',    'price' => 12000, 'cat' => 'スポーツ・レジャー', 'cond' => 1, 'tags' => ['コールマン','キャンプチェア','アウトドア']],
         ];
 
+        // ─── 追加のテスト商品（写真=商品名のダミー画像が自動生成される） ─────────
+        // 個人開発で商品が増え続けない前提でも、一覧/検索/購入フローを試せる量を確保する。
+        $items = array_merge($items, [
+            // レディース（追加）
+            ['name' => 'SNIDEL プリーツスカート 0サイズ グレー',            'price' => 5200,  'cat' => 'レディース', 'cond' => 1, 'tags' => ['SNIDEL','スカート','プリーツ']],
+            ['name' => 'CONVERSE オールスター 24cm 黒',                    'price' => 3800,  'cat' => 'レディース', 'cond' => 2, 'tags' => ['コンバース','スニーカー']],
+            ['name' => 'Mila Owen ニットカーディガン アイボリー',          'price' => 4600,  'cat' => 'レディース', 'cond' => 1, 'tags' => ['カーディガン','ニット','秋冬']],
+            ['name' => 'Ray BEAMS トレンチコート ベージュ',               'price' => 9800,  'cat' => 'レディース', 'cond' => 2, 'tags' => ['BEAMS','トレンチ','アウター']],
+            ['name' => 'gelato pique ルームウェア 上下セット',             'price' => 6900,  'cat' => 'レディース', 'cond' => 1, 'tags' => ['ジェラピケ','ルームウェア']],
+
+            // メンズ（追加）
+            ['name' => 'Patagonia レトロX ジャケット Mサイズ',             'price' => 17800, 'cat' => 'メンズ', 'cond' => 2, 'tags' => ['Patagonia','フリース','アウトドア']],
+            ['name' => 'THE NORTH FACE マウンテンパーカー L ブラック',     'price' => 19800, 'cat' => 'メンズ', 'cond' => 2, 'tags' => ['ノースフェイス','アウター']],
+            ['name' => '革靴 ストレートチップ 26.5cm 黒',                 'price' => 8800,  'cat' => 'メンズ', 'cond' => 2, 'tags' => ['革靴','ビジネス']],
+            ['name' => '腕時計 セイコー 5 自動巻き',                       'price' => 12000, 'cat' => 'メンズ', 'cond' => 2, 'tags' => ['SEIKO','腕時計']],
+            ['name' => 'チャンピオン リバースウィーブ スウェット L',      'price' => 6500,  'cat' => 'メンズ', 'cond' => 1, 'tags' => ['Champion','スウェット']],
+
+            // 家電・スマホ・カメラ（追加）
+            ['name' => 'キーボード Logicool MX Keys Mini',                 'price' => 9800,  'cat' => '家電・スマホ・カメラ', 'cond' => 1, 'tags' => ['Logicool','キーボード','MX']],
+            ['name' => 'モニター Dell 24インチ フルHD',                     'price' => 12000, 'cat' => '家電・スマホ・カメラ', 'cond' => 2, 'tags' => ['Dell','モニター']],
+            ['name' => 'ルーター Buffalo Wi-Fi 6',                          'price' => 4200,  'cat' => '家電・スマホ・カメラ', 'cond' => 2, 'tags' => ['Buffalo','Wi-Fi6','ルーター']],
+            ['name' => 'カメラレンズ SIGMA 30mm F1.4（Eマウント）',          'price' => 28000, 'cat' => '家電・スマホ・カメラ', 'cond' => 2, 'tags' => ['SIGMA','レンズ','Eマウント']],
+            ['name' => '外付けSSD Samsung T7 1TB',                           'price' => 11000, 'cat' => '家電・スマホ・カメラ', 'cond' => 1, 'tags' => ['Samsung','SSD','ストレージ']],
+
+            // 本・音楽・ゲーム（追加）
+            ['name' => 'Nintendo Switch Proコントローラー',                 'price' => 5200,  'cat' => '本・音楽・ゲーム', 'cond' => 2, 'tags' => ['Switch','コントローラー']],
+            ['name' => 'スーパーマリオ オデッセイ Switch',                 'price' => 3800,  'cat' => '本・音楽・ゲーム', 'cond' => 1, 'tags' => ['マリオ','Switch']],
+            ['name' => 'ジョジョの奇妙な冒険 1〜63巻 セット',               'price' => 24000, 'cat' => '本・音楽・ゲーム', 'cond' => 3, 'tags' => ['ジョジョ','漫画','全巻セット']],
+            ['name' => 'YOASOBI アルバム THE BOOK',                          'price' => 2200,  'cat' => '本・音楽・ゲーム', 'cond' => 1, 'tags' => ['YOASOBI','CD']],
+            ['name' => 'ゲーム実況向け USBマイク コンデンサーマイク',       'price' => 4900,  'cat' => '本・音楽・ゲーム', 'cond' => 1, 'tags' => ['マイク','配信','実況']],
+
+            // インテリア・住まい（追加）
+            ['name' => 'ニトリ 低反発まくら ホワイト',                       'price' => 1800,  'cat' => 'インテリア・住まい', 'cond' => 1, 'tags' => ['ニトリ','まくら']],
+            ['name' => 'ホットプレート たこ焼きプレート付き',               'price' => 3200,  'cat' => 'インテリア・住まい', 'cond' => 2, 'tags' => ['キッチン','家電']],
+            ['name' => 'キッチンスケール 0.1g単位 デジタル',               'price' => 1200,  'cat' => 'インテリア・住まい', 'cond' => 0, 'tags' => ['スケール','料理']],
+            ['name' => '収納ケース クリア 4個セット',                        'price' => 1600,  'cat' => 'インテリア・住まい', 'cond' => 1, 'tags' => ['収納','ケース']],
+            ['name' => '電気ケトル 1.0L ブラック',                           'price' => 2400,  'cat' => 'インテリア・住まい', 'cond' => 2, 'tags' => ['ケトル','キッチン']],
+
+            // コスメ・美容（追加）
+            ['name' => 'ReFa カラット 美顔ローラー',                         'price' => 12000, 'cat' => 'コスメ・美容', 'cond' => 2, 'tags' => ['ReFa','美容']],
+            ['name' => 'SALONIA ストレートアイロン 24mm',                   'price' => 3200,  'cat' => 'コスメ・美容', 'cond' => 1, 'tags' => ['ヘアアイロン','SALONIA']],
+            ['name' => '無印良品 アロマオイル ラベンダー 2本',              'price' => 1800,  'cat' => 'コスメ・美容', 'cond' => 0, 'tags' => ['無印良品','アロマ']],
+            ['name' => 'シートマスク 大容量 30枚セット',                     'price' => 1500,  'cat' => 'コスメ・美容', 'cond' => 0, 'tags' => ['パック','スキンケア']],
+            ['name' => '香水 CHANEL チャンス 50ml',                          'price' => 9800,  'cat' => 'コスメ・美容', 'cond' => 2, 'tags' => ['CHANEL','香水']],
+
+            // おもちゃ・ホビー（追加）
+            ['name' => '一番くじ ドラゴンボール フィギュア A賞',            'price' => 6800,  'cat' => 'おもちゃ・ホビー', 'cond' => 1, 'tags' => ['ドラゴンボール','フィギュア']],
+            ['name' => 'トミカ プレミアム まとめ売り 10台',                 'price' => 4200,  'cat' => 'おもちゃ・ホビー', 'cond' => 1, 'tags' => ['トミカ','ミニカー']],
+            ['name' => 'psa10 ポケモンカードゲーム',                         'price' => 45000, 'cat' => 'おもちゃ・ホビー', 'cond' => 0, 'tags' => ['PSA10','ポケカ','鑑定']],
+            ['name' => 'ぬいぐるみ 大きめ クマ 60cm',                        'price' => 2500,  'cat' => 'おもちゃ・ホビー', 'cond' => 2, 'tags' => ['ぬいぐるみ','クマ']],
+            ['name' => 'プラモデル 工具セット ニッパー付き',                'price' => 1800,  'cat' => 'おもちゃ・ホビー', 'cond' => 0, 'tags' => ['プラモデル','工具']],
+
+            // スポーツ・レジャー（追加）
+            ['name' => 'テニスラケット 硬式 2本セット',                      'price' => 7500,  'cat' => 'スポーツ・レジャー', 'cond' => 2, 'tags' => ['テニス','ラケット']],
+            ['name' => 'ランニングウォッチ GPS 心拍計',                      'price' => 8200,  'cat' => 'スポーツ・レジャー', 'cond' => 1, 'tags' => ['ランニング','GPS']],
+            ['name' => 'キャンプ バーナー ガス対応',                          'price' => 3500,  'cat' => 'スポーツ・レジャー', 'cond' => 1, 'tags' => ['キャンプ','バーナー']],
+            ['name' => '折りたたみ自転車 20インチ ブラック',                  'price' => 18000, 'cat' => 'スポーツ・レジャー', 'cond' => 3, 'tags' => ['自転車','折りたたみ']],
+            ['name' => '登山用 バックパック 30L',                              'price' => 6800,  'cat' => 'スポーツ・レジャー', 'cond' => 2, 'tags' => ['登山','バックパック']],
+        ]);
+
         $descriptions = [
             '丁寧に使用しておりました。目立った傷・汚れはありません。気になる点がございましたらコメントください。即購入OKです！',
             '自宅保管品です。写真をよくご確認の上、ご購入ください。値下げ交渉もお気軽にどうぞ！',
@@ -179,6 +241,12 @@ class ItemSeeder extends Seeder
             '購入後ほとんど使っていません。箱・タグあります。お値下げ可能ですのでご相談ください。',
             'もったいないので出品します。まだまだ十分に使えます。ノークレームノーリターンでお願いします。',
         ];
+
+        Storage::disk('public')->makeDirectory('items');
+
+        $this->command?->info('画像を取得しながら商品を作成します（全件実写 / 失敗時は停止）');
+        $bar = $this->command?->getOutput()?->createProgressBar(count($items));
+        $bar?->start();
 
         foreach ($items as $idx => $d) {
             $cat  = $cats->get($d['cat']);
@@ -202,6 +270,14 @@ class ItemSeeder extends Seeder
                 ]
             );
 
+            // 画像: ネットからカテゴリに近い「実写」画像を必ず取得する（SVGフォールバック無し）
+            // 取得できない場合はSeederを失敗させ、"写真ゼロ" の状態で完了させない。
+            // 以前の picsum_ / seed_ 画像が入っている場合も置き換える。
+            if (!$item->image_path || str_contains($item->image_path, 'picsum_') || str_contains($item->image_path, 'seed_')) {
+                $photoPath = $this->fetchPhotoForItemOrFail($item->id, $item->name, (string) $d['cat'], $idx);
+                $item->updateQuietly(['image_path' => $photoPath]);
+            }
+
             // タグ付与
             foreach ($d['tags'] as $tagName) {
                 $tag = Tag::firstOrCreate(['name' => $tagName]);
@@ -215,8 +291,78 @@ class ItemSeeder extends Seeder
                     Favorite::firstOrCreate(['user_id' => $fu->id, 'item_id' => $item->id]);
                 }
             }
+
+            $bar?->advance();
         }
 
+        $bar?->finish();
+        $this->command?->newLine();
         $this->command->info('✓ 商品シード完了: ' . count($items) . '件');
+    }
+
+    private function fetchPhotoForItemOrFail(int $itemId, string $itemName, string $categoryName, int $idx): string
+    {
+        // Picsum (real photos, deterministic, stable, no API key)
+        $seed = abs(crc32($itemName . '|' . $categoryName . '|' . $idx));
+        $url = "https://picsum.photos/seed/{$seed}/800/800";
+        $saved = $this->tryDownloadImage($url, "items/photo_{$itemId}", 10_000);
+        if ($saved) return $saved;
+
+        throw new \RuntimeException("Seeder画像取得に失敗しました（picsum）: item_id={$itemId}, category={$categoryName}, name={$itemName}");
+    }
+
+    private function loremFlickrTags(string $itemName, string $categoryName): array
+    {
+        $base = match ($categoryName) {
+            'レディース'           => ['fashion', 'women'],
+            'メンズ'               => ['fashion', 'men'],
+            '家電・スマホ・カメラ' => ['electronics', 'gadget'],
+            '本・音楽・ゲーム'     => ['book', 'game'],
+            'インテリア・住まい'   => ['interior', 'home'],
+            'コスメ・美容'         => ['cosmetics', 'beauty'],
+            'おもちゃ・ホビー'     => ['toy', 'hobby'],
+            'スポーツ・レジャー'   => ['sport', 'outdoor'],
+            default                => ['product'],
+        };
+
+        // 商品名から英数字キーワードを抽出（例: iPhone, PS5, DJI, Dell, 30mm）
+        $extra = [];
+        if (preg_match_all('/[A-Za-z0-9]{2,}/', $itemName, $m)) {
+            $extra = array_slice(array_map(fn ($s) => strtolower($s), $m[0]), 0, 2);
+        }
+
+        return array_values(array_unique(array_merge($base, $extra)));
+    }
+
+    private function tryDownloadImage(string $url, string $basename, int $minBytes): ?string
+    {
+        try {
+            $res = Http::withHeaders([
+                'User-Agent' => 'furima-app seeder (dev)',
+                'Accept' => 'image/*',
+            ])->timeout(25)->retry(3, 300)->get($url);
+
+            if (!$res->successful()) return null;
+
+            $contentType = $res->header('Content-Type', '');
+            if (!str_starts_with($contentType, 'image/')) return null;
+
+            $body = $res->body();
+            if (strlen($body) < $minBytes) return null;
+
+            $ext = match (true) {
+                str_contains($contentType, 'png')  => 'png',
+                str_contains($contentType, 'webp') => 'webp',
+                str_contains($contentType, 'jpeg') => 'jpg',
+                str_contains($contentType, 'jpg')  => 'jpg',
+                default => 'jpg',
+            };
+
+            $filename = "{$basename}.{$ext}";
+            Storage::disk('public')->put($filename, $body);
+            return $filename;
+        } catch (\Throwable) {
+            return null;
+        }
     }
 }

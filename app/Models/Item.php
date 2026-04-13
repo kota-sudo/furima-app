@@ -116,6 +116,12 @@ class Item extends Model
             ->exists();
 
         if (!$exists) {
+            // DBリセット後に「セッション上はログイン中」だが user が存在しないケースがある。
+            // その場合は外部キー制約で失敗するので、閲覧履歴はゲスト扱い（user_id null）にする。
+            if ($userId !== null && !User::whereKey($userId)->exists()) {
+                $userId = null;
+            }
+
             $this->views()->create([
                 'user_id'    => $userId,
                 'session_id' => $sessionId,
