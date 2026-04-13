@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <rect width="300" height="300" fill="#f3f4f6"/>
+  <text x="150" y="155" text-anchor="middle" fill="#9ca3af" font-size="16" font-family="sans-serif">No Image</text>
+  <path d="M100 130 L200 130 L200 200 L100 200 Z" stroke="#9ca3af" stroke-width="2" fill="none"/>
+  <circle cx="130" cy="150" r="12" fill="#9ca3af" opacity="0.5"/>
+  <polygon points="100,200 140,165 165,185 190,155 220,200" fill="#9ca3af" opacity="0.3"/>
+</svg>

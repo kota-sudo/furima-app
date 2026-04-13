@@ -1,0 +1,555 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    /* ===== ヘッダー ===== */
+    .furima-header {
+        @apply bg-red-500 shadow-md sticky top-0 z-50;
+    }
+    .furima-header-inner {
+        @apply max-w-7xl mx-auto px-4 py-3 flex items-center gap-4;
+    }
+    .furima-logo {
+        @apply text-white font-bold text-2xl tracking-tight whitespace-nowrap;
+    }
+    .furima-search-form {
+        @apply flex flex-1 max-w-2xl;
+    }
+    .furima-search-input {
+        @apply flex-1 rounded-l-full px-5 py-2 text-sm border-0 focus:outline-none focus:ring-2 focus:ring-yellow-300;
+    }
+    .furima-search-btn {
+        @apply bg-yellow-400 hover:bg-yellow-300 text-gray-700 px-4 rounded-r-full flex items-center transition;
+    }
+    .furima-nav {
+        @apply flex items-center gap-3 ml-auto;
+    }
+    .furima-nav-link {
+        @apply text-white hover:text-yellow-200 text-sm font-medium transition whitespace-nowrap;
+    }
+    .furima-nav-icon {
+        @apply text-white hover:text-yellow-200 transition;
+    }
+    .furima-btn-primary {
+        @apply bg-white text-red-500 hover:bg-yellow-50 font-bold text-sm px-4 py-2 rounded-full transition whitespace-nowrap;
+    }
+    .furima-badge {
+        @apply absolute -top-1 -right-1 bg-yellow-400 text-xs text-gray-800 rounded-full w-5 h-5 flex items-center justify-center font-bold leading-none;
+    }
+    .furima-avatar-btn {
+        @apply focus:outline-none;
+    }
+    .furima-avatar {
+        @apply w-8 h-8 rounded-full object-cover;
+    }
+    .furima-avatar-default {
+        @apply bg-white text-red-500 font-bold flex items-center justify-center text-sm;
+    }
+    .furima-dropdown {
+        @apply absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-50;
+    }
+    .furima-dropdown-header {
+        @apply px-4 py-2 text-sm font-semibold text-gray-700 border-b border-gray-100;
+    }
+    .furima-dropdown-item {
+        @apply block px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition;
+    }
+
+    /* ===== フラッシュ ===== */
+    .furima-flash {
+        @apply max-w-7xl mx-auto mt-4 px-4 py-3 rounded-lg text-sm;
+    }
+    .furima-flash-success {
+        @apply bg-green-50 text-green-700 border border-green-200;
+    }
+    .furima-flash-error {
+        @apply bg-red-50 text-red-700 border border-red-200;
+    }
+
+    /* ===== メイン ===== */
+    .furima-main {
+        @apply max-w-7xl mx-auto px-4 py-6;
+    }
+    .furima-footer {
+        @apply bg-white border-t border-gray-200 mt-12;
+    }
+    .furima-footer-inner {
+        @apply max-w-7xl mx-auto px-4 py-6 text-center;
+    }
+
+    /* ===== 商品カードグリッド（メルカリ準拠） ===== */
+    /* 7: gap 4px / sp=2列 / sm=3列 / lg=4列 / xl=5列 */
+    .furima-grid {
+        @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5;
+        gap: 4px;
+    }
+
+    /* 8: border-radius 4px・ボーダーなし */
+    .furima-card {
+        @apply bg-white overflow-hidden cursor-pointer
+               hover:opacity-95 transition-opacity duration-100;
+        border-radius: 4px;
+    }
+
+    /* 2: 正方形固定 */
+    .furima-card-img-wrap {
+        @apply relative aspect-square overflow-hidden bg-gray-100;
+        border-radius: 4px 4px 0 0;
+    }
+    .furima-card-img {
+        @apply w-full h-full object-cover;
+    }
+
+    /* SOLD 薄暗オーバーレイ（リボンと併用） */
+    .furima-card-sold-overlay {
+        @apply absolute inset-0 bg-black/30;
+    }
+
+    /* ── 5: 斜めリボンバッジ ── */
+    .furima-ribbon-wrap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 56px;
+        height: 56px;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 10;
+    }
+    .furima-ribbon {
+        position: absolute;
+        top: 15px;
+        left: -16px;
+        width: 72px;
+        text-align: center;
+        transform: rotate(-45deg);
+        font-size: 9px;
+        font-weight: 800;
+        color: white;
+        padding: 3px 0;
+        letter-spacing: 0.06em;
+    }
+    .furima-ribbon-sold { background: #ef4444; }
+    .furima-ribbon-hot  { background: #8b5cf6; }
+    .furima-ribbon-new  { background: #3b82f6; }
+
+    /* 3: 価格オーバーレイ（画像左下・グラデーション）*/
+    .furima-card-price-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.62) 0%, transparent 100%);
+        padding: 20px 8px 6px;
+        color: white;
+        font-weight: 800;
+        font-size: 13px;
+        line-height: 1.2;
+        letter-spacing: 0.01em;
+    }
+
+    /* 4: ハートボタン（画像右上・半透明白丸）*/
+    .furima-card-heart {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.78);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 5;
+        transition: background 0.15s;
+    }
+    .furima-card-heart:hover {
+        background: rgba(255, 255, 255, 0.95);
+    }
+    .furima-card-heart svg {
+        width: 14px;
+        height: 14px;
+        transition: transform 0.15s;
+    }
+    .furima-card-heart:active svg {
+        transform: scale(1.25);
+    }
+
+    /* 6: カード下部（画像の外）*/
+    .furima-card-body {
+        padding: 5px 6px 7px;
+    }
+    /* 商品名: 2行省略・小さめ */
+    .furima-card-name {
+        @apply text-xs text-gray-700 line-clamp-2 leading-snug;
+    }
+    /* メタ（いいね）*/
+    .furima-card-meta {
+        @apply flex items-center gap-1 mt-1;
+    }
+    .furima-card-fav {
+        @apply text-xs text-gray-400 flex items-center gap-0.5;
+    }
+
+    /* ===== メルカリ風 非対称ヒーローグリッド（モバイル：おすすめ欄）===== */
+    /* 左:大カード(span 2行) / 右:小カード2枚 */
+    .furima-grid-hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+    }
+    .furima-grid-hero > *:first-child {
+        grid-row: span 2;
+    }
+    .furima-grid-hero > *:first-child .furima-card-img-wrap {
+        aspect-ratio: 1 / 2;
+    }
+    .furima-grid-hero > *:not(:first-child) .furima-card-img-wrap {
+        aspect-ratio: 1 / 1;
+    }
+
+    /* ===== 通常商品グリッド（モバイル：3列・縦長）===== */
+    .furima-grid-main {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+    }
+    .furima-grid-main .furima-card-img-wrap {
+        aspect-ratio: 3 / 4;
+    }
+    /* 3列では価格・ハートを小さめに */
+    .furima-grid-main .furima-card-price-overlay {
+        font-size: 11px;
+        padding: 14px 5px 4px;
+    }
+    .furima-grid-main .furima-card-heart {
+        width: 22px;
+        height: 22px;
+        top: 3px;
+        right: 3px;
+    }
+    .furima-grid-main .furima-card-heart svg {
+        width: 11px;
+        height: 11px;
+    }
+    .furima-grid-main .furima-card-body {
+        padding: 3px 4px 5px;
+    }
+    .furima-grid-main .furima-card-name {
+        font-size: 10px;
+    }
+
+    /* 価格プレフィックス（「現在」など）*/
+    .furima-price-prefix {
+        font-size: 9px;
+        font-weight: 400;
+        opacity: 0.85;
+        margin-right: 2px;
+        letter-spacing: 0;
+        display: inline-block;
+        vertical-align: baseline;
+    }
+
+    /* ===== タグ pills ===== */
+    .tag-pill {
+        @apply inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full
+               border border-gray-200 text-gray-500
+               hover:border-red-300 hover:text-red-500 transition cursor-pointer;
+    }
+    .tag-pill-active {
+        @apply bg-red-500 text-white border-red-500;
+    }
+    .tag-pill-count {
+        @apply text-gray-400 text-xs;
+    }
+    .tag-pill-active .tag-pill-count {
+        @apply text-red-100;
+    }
+
+    /* ===== フィルターカード内インプット ===== */
+    .idx-filter-input {
+        @apply w-full border border-gray-200 rounded-md px-3 py-1.5 text-sm bg-white
+               focus:outline-none focus:border-red-300 focus:ring-1 focus:ring-red-100 transition;
+    }
+    .idx-filter-label {
+        @apply block text-xs text-gray-400 mb-0.5;
+    }
+
+    /* ===== 商品詳細 ===== */
+    .furima-detail-img-main {
+        @apply w-full aspect-square object-cover rounded-xl;
+    }
+    .furima-detail-sub-imgs {
+        @apply flex gap-2 mt-2 overflow-x-auto;
+    }
+    .furima-detail-sub-img {
+        @apply w-16 h-16 object-cover rounded-lg flex-shrink-0 cursor-pointer border-2 border-transparent hover:border-red-400 transition;
+    }
+    .furima-detail-title {
+        @apply text-xl font-bold text-gray-900 mb-1;
+    }
+    .furima-detail-price {
+        @apply text-2xl font-bold text-gray-900 mb-4;
+    }
+    .furima-detail-table {
+        @apply w-full text-sm text-gray-700 border-collapse;
+    }
+    .furima-detail-table th {
+        @apply text-left py-2 pr-4 text-gray-500 font-medium w-1/3 border-b border-gray-100;
+    }
+    .furima-detail-table td {
+        @apply py-2 border-b border-gray-100;
+    }
+
+    /* ===== ボタン類 ===== */
+    .furima-btn-red {
+        @apply w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-6 rounded-full transition text-base;
+    }
+    .furima-btn-red:disabled {
+        @apply bg-gray-300 cursor-not-allowed;
+    }
+    .furima-btn-outline {
+        @apply w-full border-2 border-red-500 text-red-500 hover:bg-red-50 font-bold py-3 px-6 rounded-full transition text-base;
+    }
+    .furima-btn-fav {
+        @apply flex items-center gap-2 text-sm border border-gray-300 rounded-full px-4 py-2 hover:border-red-400 transition;
+    }
+    .furima-btn-fav.active {
+        @apply border-red-500 text-red-500 bg-red-50;
+    }
+
+    /* ===== フォーム ===== */
+    .furima-form-group {
+        @apply mb-5;
+    }
+    .furima-label {
+        @apply block text-sm font-medium text-gray-700 mb-1;
+    }
+    .furima-input {
+        @apply w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent;
+    }
+    /* #7: バリデーションエラー時の入力欄スタイル */
+    .furima-input.is-invalid,
+    .furima-textarea.is-invalid,
+    .furima-select.is-invalid {
+        @apply border-red-400 bg-red-50 focus:ring-red-300;
+    }
+    .furima-error-msg {
+        @apply text-xs text-red-500 mt-1;
+    }
+
+    /* #8: 出品FAB（フローティングアクションボタン） */
+    .furima-fab {
+        @apply fixed bottom-6 right-5 z-40 flex items-center gap-2
+               bg-red-500 hover:bg-red-600 active:scale-95
+               text-white font-bold text-sm
+               px-4 py-3 rounded-full shadow-lg
+               transition-all duration-150 cursor-pointer
+               sm:bottom-8 sm:right-8;
+    }
+    .furima-textarea {
+        @apply w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent resize-y min-h-[120px];
+    }
+    .furima-select {
+        @apply w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-red-400 focus:border-transparent bg-white;
+    }
+    .furima-error {
+        @apply text-red-500 text-xs mt-1;
+    }
+
+    /* ===== セクションタイトル ===== */
+    .furima-section-title {
+        @apply text-lg font-bold text-gray-800 mb-4 pb-2 border-b border-gray-200;
+    }
+
+    /* ===== タブ ===== */
+    .furima-tab-list {
+        @apply flex border-b border-gray-200 mb-6;
+    }
+    .furima-tab {
+        @apply px-4 py-2 text-sm font-medium text-gray-500 hover:text-red-500 border-b-2 border-transparent transition -mb-px;
+    }
+    .furima-tab.active {
+        @apply text-red-500 border-red-500;
+    }
+
+    /* ===== コメント ===== */
+    .furima-comment {
+        @apply flex gap-3 py-3 border-b border-gray-100 last:border-0;
+    }
+    .furima-comment-avatar {
+        @apply w-9 h-9 rounded-full object-cover flex-shrink-0;
+    }
+    .furima-comment-body {
+        @apply flex-1;
+    }
+    .furima-comment-name {
+        @apply text-sm font-medium text-gray-800;
+    }
+    .furima-comment-text {
+        @apply text-sm text-gray-700 mt-0.5;
+    }
+    .furima-comment-date {
+        @apply text-xs text-gray-400 mt-1;
+    }
+
+    /* ===== メッセージ ===== */
+    .furima-msg-mine {
+        @apply flex justify-end mb-3;
+    }
+    .furima-msg-other {
+        @apply flex justify-start mb-3;
+    }
+    .furima-msg-bubble-mine {
+        @apply bg-red-500 text-white text-sm rounded-2xl rounded-tr-sm px-4 py-2 max-w-xs;
+    }
+    .furima-msg-bubble-other {
+        @apply bg-white border border-gray-200 text-gray-800 text-sm rounded-2xl rounded-tl-sm px-4 py-2 max-w-xs;
+    }
+
+    /* ===== 通知 ===== */
+    .furima-notification {
+        @apply flex items-start gap-3 p-4 border-b border-gray-100 hover:bg-gray-50 transition;
+    }
+    .furima-notification.unread {
+        @apply bg-red-50 hover:bg-red-100;
+    }
+
+    /* ===== ページネーション ===== */
+    .furima-pagination {
+        @apply flex justify-center gap-1 mt-8;
+    }
+
+    /* ===== 評価星 ===== */
+    .furima-stars {
+        @apply flex gap-0.5;
+    }
+    .furima-star {
+        @apply text-yellow-400 text-xl cursor-pointer;
+    }
+    .furima-star.empty {
+        @apply text-gray-300;
+    }
+
+    /* ===== フィルターサイドバー / バー ===== */
+    .furima-filter-bar {
+        @apply bg-white border-b border-gray-200 py-3;
+    }
+    .furima-filter-inner {
+        @apply max-w-7xl mx-auto px-4 flex flex-wrap gap-3 items-center;
+    }
+    .furima-filter-chip {
+        @apply inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-sm border border-gray-300 hover:border-red-400 hover:text-red-500 transition cursor-pointer;
+    }
+    .furima-filter-chip.active {
+        @apply bg-red-500 text-white border-red-500;
+    }
+
+    /* ===== 画像アップロード ===== */
+    .furima-upload-area {
+        @apply border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-red-400 transition cursor-pointer;
+    }
+    .furima-upload-preview {
+        @apply relative aspect-square rounded-lg overflow-hidden bg-gray-100;
+    }
+    .furima-upload-preview img {
+        @apply w-full h-full object-cover;
+    }
+
+    /* ===== プロフィール ===== */
+    .furima-profile-avatar {
+        @apply w-20 h-20 rounded-full object-cover;
+    }
+    .furima-profile-avatar-default {
+        @apply w-20 h-20 rounded-full bg-red-100 text-red-500 font-bold text-2xl flex items-center justify-center;
+    }
+
+    /* ===== スケルトンローディング ===== */
+    .skeleton {
+        @apply bg-gray-200 rounded animate-pulse;
+    }
+    .skeleton-card {
+        @apply bg-white rounded-xl overflow-hidden shadow-sm;
+    }
+    .skeleton-img {
+        @apply aspect-square bg-gray-200 animate-pulse;
+    }
+    .skeleton-line {
+        @apply h-3 bg-gray-200 rounded animate-pulse;
+    }
+    .skeleton-line-sm {
+        @apply h-2.5 bg-gray-200 rounded animate-pulse;
+    }
+
+    /* ===== ダークモード ===== */
+    .dark .furima-header        { @apply bg-gray-900; }
+    .dark .furima-card          { @apply bg-gray-800; }
+    .dark .furima-card-name     { @apply text-gray-100; }
+    .dark .furima-card-img-wrap { @apply bg-gray-700; }
+    .dark .furima-input         { @apply bg-gray-800 border-gray-600 text-gray-100; }
+    .dark .furima-textarea      { @apply bg-gray-800 border-gray-600 text-gray-100; }
+    .dark .furima-select        { @apply bg-gray-800 border-gray-600 text-gray-100; }
+    .dark .furima-label         { @apply text-gray-300; }
+    .dark .furima-section-title { @apply text-gray-200 border-gray-700; }
+    .dark .furima-footer        { @apply bg-gray-900 border-gray-700; }
+    .dark body                  { @apply bg-gray-950 text-gray-100; }
+}
+
+/* Alpine.js cloak */
+[x-cloak] { display: none !important; }
+
+/* ===== PC（md以上）: hero/main グリッドを通常多列に戻す ===== */
+@media (min-width: 768px) {
+    .furima-grid-hero {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+    }
+    .furima-grid-hero > *:first-child {
+        grid-row: span 1;
+    }
+    .furima-grid-hero > *:first-child .furima-card-img-wrap,
+    .furima-grid-hero > *:not(:first-child) .furima-card-img-wrap {
+        aspect-ratio: 1 / 1;
+    }
+    .furima-grid-main {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+    }
+    .furima-grid-main .furima-card-img-wrap {
+        aspect-ratio: 1 / 1;
+    }
+    .furima-grid-main .furima-card-price-overlay {
+        font-size: 13px;
+        padding: 20px 8px 6px;
+    }
+    .furima-grid-main .furima-card-heart {
+        width: 28px;
+        height: 28px;
+        top: 5px;
+        right: 5px;
+    }
+    .furima-grid-main .furima-card-heart svg {
+        width: 14px;
+        height: 14px;
+    }
+    .furima-grid-main .furima-card-body {
+        padding: 5px 6px 7px;
+    }
+    .furima-grid-main .furima-card-name {
+        font-size: 0.75rem; /* text-xs */
+    }
+}
+@media (min-width: 1024px) {
+    .furima-grid-hero,
+    .furima-grid-main {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+@media (min-width: 1280px) {
+    .furima-grid-hero,
+    .furima-grid-main {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
